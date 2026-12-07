@@ -30,3 +30,6 @@ dist/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Packaged submission archives
+*.zip
