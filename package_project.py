@@ -68,7 +68,7 @@ def create_submission_archive(
         ".pytest_cache", ".mypy_cache", ".ruff_cache", "build", "dist",
     }
     exclude_extensions = {
-        ".pyc", ".pyo", ".pyd", ".zip", ".lnk", ".tmp", ".temp",
+        ".pyc", ".pyo", ".pyd", ".zip", ".pdf", ".lnk", ".tmp", ".temp",
         ".swp", ".swo", ".bak", ".orig", ".lock", ".log", ".spec",
     }
     if not include_exe:
