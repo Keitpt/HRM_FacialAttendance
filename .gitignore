@@ -1,0 +1,32 @@
+# Python byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# PyInstaller staging & temporary build outputs (keep HRM_FacialAttendance.exe tracked)
+source_code/build/
+source_code/dist/
+build/
+dist/
+*.spec
+
+# Office lock files, OS metadata, shortcuts, logs & temp files
+~$*
+*.tmp
+*.temp
+*.log
+*.lnk
+*.bak
+*.swp
+*.swo
+Thumbs.db
+desktop.ini
+.DS_Store

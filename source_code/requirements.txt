@@ -1,0 +1,13 @@
+# ==============================================================================
+# Final Project: Topic 29 - HRM Software with Facial Recognition Attendance Tracking
+# Author: Phung Tuan Kiet (Phùng Tuấn Kiệt) - Student ID: 20232355
+# Course: Programming with Python (IIT3241) | Exam Code: CSPY01
+# Submission Archive: PhungTuanKiet_20232355_pythonFinal.zip
+# ==============================================================================
+
+opencv-contrib-python>=4.8.0.76
+pillow>=10.0.0
+numpy>=1.24.0
+pyinstaller>=6.0.0
+python-docx>=1.1.0
+python-pptx>=1.0.0

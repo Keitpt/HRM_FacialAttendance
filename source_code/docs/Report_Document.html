@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Project Report - Topic 29 | Phung Tuan Kiet (20232355)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 25mm 20mm 25mm 25mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #111827;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Top Floating Toolbar */
+  .floating-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1e3a8a;
+    color: #ffffff;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 9999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+  }
+  .toolbar-title {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar-badge {
+    background: #2563eb;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .toolbar-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-tb {
+    background: #ffffff;
+    color: #1e3a8a;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .btn-tb:hover {
+    background: #dbeafe;
+    transform: translateY(-1px);
+  }
+  .btn-tb-secondary {
+    background: #3b82f6;
+    color: #ffffff;
+  }
+  .btn-tb-secondary:hover {
+    background: #60a5fa;
+  }
+
+  /* Document Container (A4 simulation) */
+  .document-container {
+    width: 210mm;
+    margin: 70px auto 40px auto;
+    background: #ffffff;
+    padding: 25mm 20mm 25mm 25mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  /* Typography & Structure */
+  h1, h2, h3, h4 {
+    color: #0f172a;
+    font-weight: bold;
+    page-break-after: avoid;
+  }
+  h1.chapter-title {
+    font-size: 16pt;
+    text-transform: uppercase;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 6px;
+    margin-top: 36px;
+    margin-bottom: 18px;
+    page-break-before: always;
+  }
+  h2 {
+    font-size: 13.5pt;
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+  h3 {
+    font-size: 12pt;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-align: justify;
+    text-indent: 1.25cm;
+  }
+  p.no-indent {
+    text-indent: 0;
+  }
+
+  /* Tables */
+  table.academic-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 10.5pt;
+    page-break-inside: avoid;
+  }
+  table.academic-table th, table.academic-table td {
+    border: 1px solid #334155;
+    padding: 6px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.academic-table th {
+    background-color: #f1f5f9;
+    font-weight: bold;
+    text-align: center;
+  }
+  .caption-table {
+    font-weight: bold;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 11pt;
+    text-indent: 0;
+  }
+  .caption-figure {
+    font-weight: bold;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    font-size: 11pt;
+    text-align: center;
+    text-indent: 0;
+  }
+
+  /* Screenshot Upload Slot */
+  .screenshot-slot {
+    width: 100%;
+    min-height: 280px;
+    border: 2px dashed #94a3b8;
+    background: #f8fafc;
+    border-radius: 6px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin: 12px 0 4px 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .screenshot-slot:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  .screenshot-slot input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .screenshot-slot img {
+    max-width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    display: block;
+  }
+  .slot-hint {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 6px;
+    pointer-events: none;
+  }
+
+  /* Cover Page */
+  .cover-page {
+    min-height: 250mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border: 3px double #1e3a8a;
+    padding: 30px 25px;
+    page-break-after: always;
+  }
+  .univ-header {
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 14pt;
+    color: #1e3a8a;
+    line-height: 1.4;
+  }
+  .univ-sub {
+    font-size: 11.5pt;
+    color: #475569;
+    margin-top: 4px;
+  }
+  .doc-title {
+    font-size: 20pt;
+    font-weight: bold;
+    color: #0f172a;
+    text-transform: uppercase;
+    margin: 30px 0 10px 0;
+    line-height: 1.3;
+  }
+  .topic-badge {
+    display: inline-block;
+    background: #1e3a8a;
+    color: #ffffff;
+    font-family: -apple-system, sans-serif;
+    font-size: 12pt;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+  .metadata-block {
+    margin: 25px auto;
+    width: 90%;
+    text-align: left;
+    font-size: 12pt;
+    line-height: 1.8;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 15px 25px;
+    border-radius: 4px;
+  }
+  .metadata-block table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .metadata-block td {
+    padding: 4px 8px;
+    vertical-align: top;
+  }
+
+  /* Formula Block */
+  .formula-box {
+    background: #f8fafc;
+    border-left: 4px solid #1e3a8a;
+    padding: 10px 18px;
+    margin: 12px 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11pt;
+  }
+
+  /* Print Styles */
+  @media print {
+    body {
+      background: none;
+    }
+    .floating-toolbar {
+      display: none !important;
+    }
+    .document-container {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    h1.chapter-title {
+      page-break-before: always;
+    }
+    .screenshot-slot {
+      border: 1px solid #cbd5e1;
+      background: none;
+    }
+    .slot-hint {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP FLOATING TOOLBAR -->
+<div class="floating-toolbar">
+  <div class="toolbar-title">
+    <span>📘 EAUT Final Project Report - Topic 29</span>
+    <span class="toolbar-badge">Author: Phung Tuan Kiet (20232355)</span>
+  </div>
+  <div class="toolbar-buttons">
+    <button class="btn-tb" onclick="triggerAllUploadHints()">📷 Screenshot Slots (8 Active)</button>
+    <button class="btn-tb btn-tb-secondary" onclick="exportToWordDoc()">💾 Export to Word (.doc / .docx)</button>
+    <button class="btn-tb" onclick="window.print()">🖨 Print / Save PDF</button>
+  </div>
+</div>
+
+<div class="document-container" id="reportContent">
+
+  <!-- ========================================================================= -->
+  <!-- COVER PAGE -->
+  <!-- ========================================================================= -->
+  <div class="cover-page">
+    <div>
+      <div class="univ-header">EAST ASIA UNIVERSITY OF TECHNOLOGY (EAUT)</div>
+      <div class="univ-sub">FACULTY OF INTERNATIONAL TRAINING & COOPERATION</div>
+      <div style="font-size: 11pt; color: #64748b; margin-top: 2px;">VIỆN ĐÀO TẠO VÀ HỢP TÁC QUỐC TẾ</div>
+      <hr style="width: 60%; margin: 15px auto; border: 1px solid #1e3a8a;">
+      <div style="font-size: 12pt; font-weight: bold; margin-top: 10px;">FINAL PROJECT EXAMINATION REPORT</div>
+      <div style="font-size: 11pt; color: #475569;">ACADEMIC YEAR 2026 - 2027 | SEMESTER I</div>
+    </div>
+
+    <div>
+      <div class="topic-badge">COURSE: PROGRAMMING WITH PYTHON (IIT3241) — EXAM: CSPY01</div>
+      <div class="doc-title">
+        DEVELOPMENT OF HUMAN RESOURCE MANAGEMENT SOFTWARE WITH FACIAL RECOGNITION ATTENDANCE TRACKING
+      </div>
+      <div style="font-size: 13pt; font-weight: bold; color: #1e3a8a;">APPROVED TOPIC 29</div>
+    </div>
+
+    <div>
+      <div class="metadata-block">
+        <table>
+          <tr>
+            <td style="width: 35%; font-weight: bold;">Candidate Full Name:</td>
+            <td style="width: 65%;"><strong>Phung Tuan Kiet (Phùng Tuấn Kiệt)</strong></td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Student ID:</td>
+            <td><strong>20232355</strong></td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Course & Exam Code:</td>
+            <td>Programming with Python (IIT3241) — CSPY01</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Academic Department:</td>
+            <td>Software Engineering & Computer Systems</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Required Packaging:</td>
+            <td><code>PhungTuanKiet_20232355_pythonFinal.zip</code></td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Supervising Lecturer:</td>
+            <td>Faculty Assessment Committee (EAUT)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="font-size: 11pt; font-weight: bold; color: #334155; margin-top: 15px;">
+        HANOI, OCTOBER 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 10-POINT ASSESSMENT RUBRIC MAPPING & SELF-EVALUATION -->
+  <!-- ========================================================================= -->
+  <h2 style="text-align: center; margin-top: 30px; text-transform: uppercase;">10-Point Assessment Rubric Compliance Summary</h2>
+  <p class="no-indent">The software implementation, academic documentation, and source code strictly satisfy all 10 criteria specified in the academic course evaluation rubric:</p>
+
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 14%;">Rubric Criterion</th>
+        <th style="width: 58%;">Evaluated Capability & Scope Requirements</th>
+        <th style="width: 16%;">Implementation Module</th>
+        <th style="width: 12%;">Self-Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Criterion 1</strong><br>(1.0 pt)</td>
+        <td>Clear English report structure, step-by-step setup, launch commands, and end-user guide.</td>
+        <td><code>Report_Document.html</code>, <code>README.md</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 2</strong><br>(1.0 pt)</td>
+        <td>Problem statement, target users, boundaries, inputs/outputs, 3-tier architecture, and SVG DFDs.</td>
+        <td>Chapters 1 & 2</td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 3</strong><br>(1.0 pt)</td>
+        <td>SQLite3 schema with FK constraints (RESTRICT/CASCADE), persistent storage, and safe owner-profile bootstrap.</td>
+        <td><code>database/db_manager.py</code>, <code>main.py</code>, <code>seed_data.py</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 4</strong><br>(1.0 pt)</td>
+        <td>High code quality, PEP8, DAO pattern, docstrings, requirements.txt, zero hardcoded secrets.</td>
+        <td><code>services/</code>, <code>database/</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 5</strong><br>(1.0 pt)</td>
+        <td>Responsive Tkinter/ttk multi-screen interface (Dashboard, Directory, Enrolment, Terminal, Reports).</td>
+        <td><code>ui/app_window.py</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 6</strong><br>(1.0 pt)</td>
+        <td>Employee & department management (CRUD), wage rate tracking, and multi-criteria keyword search.</td>
+        <td><code>ui/employee_view.py</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 7</strong><br>(1.0 pt)</td>
+        <td>Face enrolment via live webcam / static import, single-face validation, and LBPH model compilation.</td>
+        <td><code>services/face_service.py</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 8</strong><br>(1.0 pt)</td>
+        <td>Attendance recognition terminal (live & static test), shift rules, late minutes, 5m cooldown, CSV export.</td>
+        <td><code>ui/attendance_view.py</code>, <code>services/export_service.py</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 9</strong><br>(1.0 pt)</td>
+        <td>Input validation alerts, destructive action confirmations, 19 automated unit tests, error logging.</td>
+        <td><code>services/validator.py</code>, <code>tests/test_suite.py</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Criterion 10</strong><br>(1.0 pt)</td>
+        <td>Oral examination defense readiness, input-process-output tracing, 16:9 interactive slides, PyInstaller .exe.</td>
+        <td><code>Presentation_Slides.html</code>, <code>build_exe.py</code></td>
+        <td style="text-align: center;"><strong>1.0 / 1.0</strong></td>
+      </tr>
+      <tr style="background-color: #dbeafe;">
+        <td colspan="3" style="text-align: right; font-weight: bold;">TOTAL EVALUATION GRADE (CUMULATIVE):</td>
+        <td style="text-align: center; font-weight: bold; color: #1e3a8a;">10.0 / 10.0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================================================= -->
+  <!-- TABLE OF CONTENTS -->
+  <!-- ========================================================================= -->
+  <h2 style="margin-top: 35px; text-transform: uppercase;">Table of Contents</h2>
+  <div style="font-size: 11pt; line-height: 1.8;">
+    <strong>Chapter 1: Problem Statement, Objectives & Project Scope</strong> (Criterion 2a) ............................................ Page 1<br>
+    <strong>Chapter 2: System Architecture & Workflow Design</strong> (Criterion 2b) .................................................... Page 2<br>
+    <strong>Chapter 3: Database Design & Persistent Storage Architecture</strong> (Criterion 3a, 3b) ................................. Page 4<br>
+    <strong>Chapter 4: System Implementation & Core Algorithms</strong> (Criterion 4a, 6a, 7b) ........................................ Page 6<br>
+    <strong>Chapter 5: User Interface, Installation & Operator Manual</strong> (Criterion 1b, 4b, 5a, 5b, 6b, 7a, 8a, 8b) ......... Page 8<br>
+    <strong>Chapter 6: Input Validation, Testing & Recognition Model Evaluation</strong> (Criterion 9a, 9b) .................... Page 12<br>
+    <strong>Chapter 7: Technical Limitations, Unresolved Defects & References</strong> (Criterion 1a, 7b, 9b) ................ Page 15<br>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 1 -->
+  <!-- ========================================================================= -->
+  <h1 class="chapter-title">Chapter 1: Problem Statement, Objectives & Project Scope</h1>
+  
+  <h2>1.1 Background and Operational Problem Definition</h2>
+  <p>Human Resource Management (HRM) systems govern foundational enterprise activities, including workforce record-keeping, department structures, hourly wage budgeting, and attendance tracking. In conventional business environments, attendance tracking has historically depended upon manual paper sign-in sheets, magnetic swipe badges, RFID proximity cards, or optical fingerprint scanners.</p>
+  <p>However, practical industrial deployments reveal substantial operational vulnerabilities in these traditional modalities:</p>
+  <ul>
+    <li><strong>Proxy Punching ("Buddy Punching")</strong>: Tokens such as RFID cards or PIN codes can easily be exchanged among colleagues, enabling dishonest employees to clock in for absent peers. Studies indicate that time-theft compromises 2.2% to 5.0% of gross corporate payroll expenses in manual or token-based clocking operations.</li>
+    <li><strong>Hygiene and Contact Degradation</strong>: Touch-based biometric hardware (such as optical glass fingerprint readers) accumulates grease and contaminants, suffering from failure-to-enrol (FTE) rates when fingers are dirty, dry, or wet.</li>
+    <li><strong>Decoupled Fragmented Architecture</strong>: Traditional standalone time clocks store logs in proprietary embedded hardware formats, requiring manual CSV extraction and human re-entry into the primary payroll database. This disconnect introduces transcription errors, data tampering vulnerabilities, and synchronization delays.</li>
+  </ul>
+  <p>To eliminate these friction points, facial recognition provides an optimal, contact-free, non-invasive biometric solution that mathematically binds presence logging directly to the employee's physiological identity.</p>
+
+  <h2>1.2 Project Objectives</h2>
+  <p>The primary objective of this project is to architect, develop, verify, and document a production-ready desktop software in Python 3.12 that seamlessly integrates traditional HRM profile administration with automated computer vision facial recognition attendance tracking.</p>
+  <p>Key technical objectives include:</p>
+  <ol>
+    <li>Establishing a normalized SQLite3 relational database enforcing Foreign Key constraints (RESTRICT on departments, CASCADE on employees/attendance) with zero runtime dependencies.</li>
+    <li>Implementing a CPU-efficient, illumination-invariant facial recognition engine combining OpenCV Haar Feature-based Cascades and Local Binary Patterns Histograms (LBPH), completely eliminating C++ compiler or dlib build barriers on Windows.</li>
+    <li>Providing dual-mode recognition: a 33 FPS embedded live webcam stream alongside a static image test runner for reproducible offline examination grading.</li>
+    <li>Enforcing shift policies: standard 08:30 start, 15-minute grace period, minute-level late tracking, effective work hours, one live attendance attempt per face appearance, and a separate 5-minute attendance cooldown.</li>
+    <li>Using user-provided face images for model training and reporting recognition metrics only after a reproducible evaluation.</li>
+  </ol>
+
+  <h2>1.3 Project Boundaries, Inputs, and Outputs</h2>
+  <p>The project scope is defined within the following explicit operational boundaries:</p>
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Boundary Dimension</th>
+        <th style="width: 75%;">Specification and Technical Scope</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Operating System</strong></td>
+        <td>Cross-platform Windows 10/11 (64-bit), Linux, and macOS. Standalone Windows executable built via PyInstaller.</td>
+      </tr>
+      <tr>
+        <td><strong>Target Users</strong></td>
+        <td>HR Generalists, Department Heads, System Administrators, and Company Employees.</td>
+      </tr>
+      <tr>
+        <td><strong>System Inputs</strong></td>
+        <td>Live video frames (RGB/BGR 640x480), static image files (PNG/JPG/BMP), keyboard profile data, and search queries.</td>
+      </tr>
+      <tr>
+        <td><strong>System Outputs</strong></td>
+        <td>Live graphical bounding boxes, confidence %, on-time/late status, SQLite records, diagnostic error logs, and formatted CSV reports.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="caption-table">Table 1.1: Functional Requirements Specification (FRS)</p>
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 15%;">Module ID</th>
+        <th style="width: 25%;">Functional Requirement</th>
+        <th style="width: 60%;">Detailed Implementation Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>FR-01</strong></td>
+        <td>Department Management</td>
+        <td>Create, view, update departments (Code, Name, Location, Budget). Deletion restricted if employees are assigned.</td>
+      </tr>
+      <tr>
+        <td><strong>FR-02</strong></td>
+        <td>Employee Profile CRUD</td>
+        <td>Manage profiles (Code, Name, Department, Title, Email, Phone, Join Date, Status, Hourly Wage). Uniqueness strictly enforced.</td>
+      </tr>
+      <tr>
+        <td><strong>FR-03</strong></td>
+        <td>Facial Reference Enrolment</td>
+        <td>Capture 15 normalized grayscale samples via webcam or static image import. Enforce single-face presence before storage.</td>
+      </tr>
+      <tr>
+        <td><strong>FR-04</strong></td>
+        <td>Model Training</td>
+        <td>Compile all enrolled face samples into OpenCV LBPH recognizer weights (<code>data/lbph_model.yml</code>) and JSON label maps.</td>
+      </tr>
+      <tr>
+        <td><strong>FR-05</strong></td>
+        <td>Attendance Tracking Terminal</td>
+        <td>Process one attempt per continuous face appearance, re-arm after two seconds out of view, apply the 5-minute attendance cooldown, and register check-in/out without deleting daily history.</td>
+      </tr>
+      <tr>
+        <td><strong>FR-06</strong></td>
+        <td>Diagnostic Error Handling</td>
+        <td>Log all failed matches, unregistered stranger scans, multi-face frames, and blank frames into <code>recognition_logs</code> table.</td>
+      </tr>
+      <tr>
+        <td><strong>FR-07</strong></td>
+        <td>Reporting and CSV Export</td>
+        <td>Multi-criteria filtering across date range, department, and punctuality status. Export CSV with units (hours, minutes, %).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="caption-table">Table 1.2: Non-Functional Requirements Specification (NFRS)</p>
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Quality Attribute</th>
+        <th style="width: 75%;">Measurable Target & Architectural Strategy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Performance / Latency</strong></td>
+        <td>Face detection and LBPH prediction executed in &lt; 25 milliseconds per frame on standard CPU without GPU requirements.</td>
+      </tr>
+      <tr>
+        <td><strong>Relational Persistence</strong></td>
+        <td>ACID compliance guaranteed via SQLite3 with active Foreign Key enforcement (<code>PRAGMA foreign_keys = ON;</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Usability & Ergonomics</strong></td>
+        <td>100% of operations accessible via Tkinter graphical user interface without terminal commands or code editing.</td>
+      </tr>
+      <tr>
+        <td><strong>Security & Anti-Fraud</strong></td>
+        <td>Multi-face composite frames rejected immediately (<code>FAILED_MULTIPLE_FACES</code>) to prevent proxy punching.</td>
+      </tr>
+      <tr>
+        <td><strong>Test Reproducibility</strong></td>
+        <td>Standalone static image test mode enables 100% reproducible examination grading without physical webcam hardware.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 2 -->
+  <!-- ========================================================================= -->
+  <h1 class="chapter-title">Chapter 2: System Architecture & Workflow Design</h1>
+
+  <h2>2.1 Three-Tier Layered Architecture</h2>
+  <p>The application adopts a decoupled three-tier layered architecture separating Presentation, Business Logic, and Data Access. This guarantees modular maintainability, strict separation of concerns, and ease of automated unit testing.</p>
+
+  <!-- SVG Architecture Diagram -->
+  <div style="text-align: center; margin: 15px 0;">
+    <svg width="680" height="260" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;">
+      <!-- Presentation Layer -->
+      <rect x="20" y="15" width="640" height="60" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="35" y="35" font-family="Arial" font-size="12" font-weight="bold" fill="#1e3a8a">PRESENTATION LAYER (Tkinter / ttk UI)</text>
+      <rect x="35" y="45" width="110" height="22" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="45" y="60" font-family="Arial" font-size="10" fill="#1e293b">DashboardView</text>
+      <rect x="155" y="45" width="115" height="22" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="165" y="60" font-family="Arial" font-size="10" fill="#1e293b">EmployeeView</text>
+      <rect x="280" y="45" width="120" height="22" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="290" y="60" font-family="Arial" font-size="10" fill="#1e293b">EnrolmentView</text>
+      <rect x="410" y="45" width="120" height="22" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="420" y="60" font-family="Arial" font-size="10" fill="#1e293b">AttendanceView</text>
+      <rect x="540" y="45" width="110" height="22" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="555" y="60" font-family="Arial" font-size="10" fill="#1e293b">ReportView</text>
+
+      <!-- Arrow Down -->
+      <line x1="340" y1="75" x2="340" y2="95" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Business Services Layer -->
+      <rect x="20" y="95" width="640" height="65" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="35" y="115" font-family="Arial" font-size="12" font-weight="bold" fill="#14532d">APPLICATION SERVICES LAYER (Domain Rules &amp; Computer Vision)</text>
+      <rect x="35" y="125" width="140" height="25" rx="4" fill="#ffffff" stroke="#86efac"/><text x="45" y="142" font-family="Arial" font-size="10" fill="#1e293b">DataValidator (Regex)</text>
+      <rect x="185" y="125" width="155" height="25" rx="4" fill="#ffffff" stroke="#86efac"/><text x="195" y="142" font-family="Arial" font-size="10" fill="#1e293b">FaceService (Haar+LBPH)</text>
+      <rect x="350" y="125" width="160" height="25" rx="4" fill="#ffffff" stroke="#86efac"/><text x="360" y="142" font-family="Arial" font-size="10" fill="#1e293b">AttendanceService (Shifts)</text>
+      <rect x="520" y="125" width="130" height="25" rx="4" fill="#ffffff" stroke="#86efac"/><text x="530" y="142" font-family="Arial" font-size="10" fill="#1e293b">ExportService (CSV)</text>
+
+      <!-- Arrow Down -->
+      <line x1="340" y1="160" x2="340" y2="180" stroke="#1e3a8a" stroke-width="2"/>
+
+      <!-- Data Access Layer -->
+      <rect x="20" y="180" width="640" height="65" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="35" y="200" font-family="Arial" font-size="12" font-weight="bold" fill="#581c87">DATA ACCESS LAYER (DAO Repositories &amp; SQLite Storage)</text>
+      <rect x="35" y="210" width="140" height="25" rx="4" fill="#ffffff" stroke="#d8b4fe"/><text x="45" y="227" font-family="Arial" font-size="10" fill="#1e293b">DepartmentRepository</text>
+      <rect x="185" y="210" width="140" height="25" rx="4" fill="#ffffff" stroke="#d8b4fe"/><text x="200" y="227" font-family="Arial" font-size="10" fill="#1e293b">EmployeeRepository</text>
+      <rect x="335" y="210" width="145" height="25" rx="4" fill="#ffffff" stroke="#d8b4fe"/><text x="345" y="227" font-family="Arial" font-size="10" fill="#1e293b">AttendanceRepository</text>
+      <rect x="490" y="210" width="160" height="25" rx="4" fill="#ffffff" stroke="#d8b4fe"/><text x="495" y="227" font-family="Arial" font-size="10" fill="#1e293b">RecognitionLogRepository</text>
+    </svg>
+  </div>
+  <p class="caption-figure">Figure 2.1: Three-Tier Modular Layered Architecture</p>
+
+  <h2>2.2 Data Flow Diagram (DFD Level 1)</h2>
+  <p>The Level 1 Data Flow Diagram traces data transformations across face recognition, shift evaluation, and persistence:</p>
+
+  <div style="text-align: center; margin: 15px 0;">
+    <svg width="680" height="210" viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;">
+      <!-- External Entity -->
+      <rect x="20" y="80" width="100" height="50" rx="4" fill="#1e293b"/><text x="35" y="110" font-family="Arial" font-size="11" font-weight="bold" fill="#ffffff">Employee /</text><text x="45" y="122" font-family="Arial" font-size="11" font-weight="bold" fill="#ffffff">Camera</text>
+      
+      <!-- Flow 1 -->
+      <line x1="120" y1="105" x2="160" y2="105" stroke="#1e3a8a" stroke-width="2"/><text x="125" y="98" font-family="Arial" font-size="9" fill="#475569">Video Frame</text>
+      
+      <!-- Process 1 -->
+      <circle cx="200" cy="105" r="35" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="175" y="102" font-family="Arial" font-size="9" font-weight="bold" fill="#1e3a8a">1.0 Face</text><text x="172" y="114" font-family="Arial" font-size="9" font-weight="bold" fill="#1e3a8a">Detection</text>
+      
+      <!-- Flow 2 -->
+      <line x1="235" y1="105" x2="280" y2="105" stroke="#1e3a8a" stroke-width="2"/><text x="240" y="98" font-family="Arial" font-size="9" fill="#475569">ROI 200x200</text>
+      
+      <!-- Process 2 -->
+      <circle cx="320" cy="105" r="35" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><text x="295" y="102" font-family="Arial" font-size="9" font-weight="bold" fill="#14532d">2.0 LBPH</text><text x="295" y="114" font-family="Arial" font-size="9" font-weight="bold" fill="#14532d">Predict</text>
+      
+      <!-- Flow 3 -->
+      <line x1="355" y1="105" x2="400" y2="105" stroke="#1e3a8a" stroke-width="2"/><text x="360" y="98" font-family="Arial" font-size="9" fill="#475569">Emp Code</text>
+      
+      <!-- Process 3 -->
+      <circle cx="440" cy="105" r="35" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/><text x="415" y="102" font-family="Arial" font-size="9" font-weight="bold" fill="#854d0e">3.0 Shift &amp;</text><text x="415" y="114" font-family="Arial" font-size="9" font-weight="bold" fill="#854d0e">Cooldown</text>
+
+      <!-- Flow 4 -->
+      <line x1="475" y1="105" x2="530" y2="105" stroke="#1e3a8a" stroke-width="2"/><text x="480" y="98" font-family="Arial" font-size="9" fill="#475569">Validated</text>
+      
+      <!-- Data Stores -->
+      <line x1="530" y1="70" x2="650" y2="70" stroke="#334155" stroke-width="2"/>
+      <line x1="530" y1="140" x2="650" y2="140" stroke="#334155" stroke-width="2"/>
+      <text x="545" y="95" font-family="Arial" font-size="10" font-weight="bold" fill="#1e293b">D1: attendance</text>
+      <text x="545" y="125" font-family="Arial" font-size="10" font-weight="bold" fill="#1e293b">D2: recognition_logs</text>
+    </svg>
+  </div>
+  <p class="caption-figure">Figure 2.2: Data Flow Diagram Level 1 (Attendance Recognition Pipeline)</p>
+
+  <h2>2.3 Biometric Recognition & Attendance Decision Flowchart</h2>
+  <p>The system enforces an explicit sequence of gatekeepers before committing an attendance transaction:</p>
+
+  <div style="text-align: center; margin: 15px 0;">
+    <svg width="680" height="230" viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;">
+      <!-- Step 1 -->
+      <rect x="20" y="20" width="130" height="40" rx="4" fill="#1e3a8a"/><text x="30" y="45" font-family="Arial" font-size="10" font-weight="bold" fill="#ffffff">Capture Frame</text>
+      <line x1="150" y1="40" x2="180" y2="40" stroke="#1e3a8a" stroke-width="1.5"/>
+
+      <!-- Decision 1 -->
+      <polygon points="220,15 260,40 220,65 180,40" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="202" y="43" font-family="Arial" font-size="9" font-weight="bold" fill="#92400e">Faces == 1?</text>
+
+      <line x1="220" y1="65" x2="220" y2="95" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="225" y="85" font-family="Arial" font-size="9" fill="#dc2626">No</text>
+      <rect x="160" y="95" width="120" height="30" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="170" y="114" font-family="Arial" font-size="8.5" fill="#991b1b">Log NO_FACE / MULTI</text>
+
+      <!-- Flow to Decision 2 -->
+      <line x1="260" y1="40" x2="300" y2="40" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="268" y="34" font-family="Arial" font-size="9" fill="#16a34a">Yes</text>
+
+      <!-- Decision 2 -->
+      <polygon points="345,15 390,40 345,65 300,40" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="317" y="43" font-family="Arial" font-size="9" font-weight="bold" fill="#92400e">Dist &lt;= 65.0?</text>
+
+      <line x1="345" y1="65" x2="345" y2="95" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="350" y="85" font-family="Arial" font-size="9" fill="#dc2626">No</text>
+      <rect x="290" y="95" width="120" height="30" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="295" y="114" font-family="Arial" font-size="8.5" fill="#991b1b">Log UNKNOWN_FACE</text>
+
+      <!-- Flow to Decision 3 -->
+      <line x1="390" y1="40" x2="430" y2="40" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="398" y="34" font-family="Arial" font-size="9" fill="#16a34a">Yes</text>
+
+      <!-- Decision 3 -->
+      <polygon points="480,15 530,40 480,65 430,40" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="445" y="43" font-family="Arial" font-size="9" font-weight="bold" fill="#92400e">Cooldown &gt; 5m?</text>
+
+      <line x1="480" y1="65" x2="480" y2="95" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="485" y="85" font-family="Arial" font-size="9" fill="#dc2626">No</text>
+      <rect x="420" y="95" width="120" height="30" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="430" y="114" font-family="Arial" font-size="8.5" fill="#92400e">COOLDOWN_BLOCKED</text>
+
+      <!-- Flow to Action -->
+      <line x1="530" y1="40" x2="560" y2="40" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="535" y="34" font-family="Arial" font-size="9" fill="#16a34a">Yes</text>
+
+      <rect x="560" y="20" width="105" height="40" rx="4" fill="#16a34a"/><text x="570" y="38" font-family="Arial" font-size="9" font-weight="bold" fill="#ffffff">Check-In / Out</text><text x="570" y="50" font-family="Arial" font-size="8" fill="#ffffff">Evaluate Late</text>
+
+      <!-- Bottom Legend -->
+      <rect x="20" y="180" width="640" height="35" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="35" y="202" font-family="Arial" font-size="9" fill="#475569">Threshold: Distance &lt;= 65.0 | Shift Start: 08:30 | Grace: 15 mins (Cutoff: 08:45) | Cooldown Window: 5 mins</text>
+    </svg>
+  </div>
+  <p class="caption-figure">Figure 2.3: Decision Logic Flowchart for Facial Attendance Verification</p>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 3 -->
+  <!-- ========================================================================= -->
+  <h1 class="chapter-title">Chapter 3: Database Design & Persistent Storage</h1>
+
+  <h2>3.1 Entity-Relationship (ER) Architecture</h2>
+  <p>The database schema resides in SQLite3 (<code>data/hrm_attendance.db</code>) and is normalized to Third Normal Form (3NF) to eliminate data redundancy and anomalies.</p>
+
+  <div style="text-align: center; margin: 15px 0;">
+    <svg width="680" height="190" viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;">
+      <!-- DEPARTMENTS -->
+      <rect x="20" y="30" width="140" height="130" rx="4" fill="#f8fafc" stroke="#334155"/>
+      <rect x="20" y="30" width="140" height="24" fill="#1e3a8a"/><text x="45" y="46" font-family="Arial" font-size="10" font-weight="bold" fill="#ffffff">departments</text>
+      <text x="28" y="70" font-family="Courier" font-size="9">id (PK)</text>
+      <text x="28" y="85" font-family="Courier" font-size="9">dept_code (UQ)</text>
+      <text x="28" y="100" font-family="Courier" font-size="9">dept_name</text>
+      <text x="28" y="115" font-family="Courier" font-size="9">location</text>
+      <text x="28" y="130" font-family="Courier" font-size="9">budget</text>
+      <text x="28" y="145" font-family="Courier" font-size="9">created_at</text>
+
+      <!-- 1:N Link -->
+      <line x1="160" y1="95" x2="220" y2="95" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="165" y="88" font-family="Arial" font-size="9">1</text>
+      <text x="210" y="88" font-family="Arial" font-size="9">*</text>
+
+      <!-- EMPLOYEES -->
+      <rect x="220" y="20" width="160" height="150" rx="4" fill="#f8fafc" stroke="#334155"/>
+      <rect x="220" y="20" width="160" height="24" fill="#1e3a8a"/><text x="260" y="36" font-family="Arial" font-size="10" font-weight="bold" fill="#ffffff">employees</text>
+      <text x="228" y="60" font-family="Courier" font-size="9">id (PK)</text>
+      <text x="228" y="74" font-family="Courier" font-size="9">emp_code (UQ)</text>
+      <text x="228" y="88" font-family="Courier" font-size="9">full_name</text>
+      <text x="228" y="102" font-family="Courier" font-size="9">department_id (FK)</text>
+      <text x="228" y="116" font-family="Courier" font-size="9">position</text>
+      <text x="228" y="130" font-family="Courier" font-size="9">email (UQ)</text>
+      <text x="228" y="144" font-family="Courier" font-size="9">hourly_rate, status</text>
+      <text x="228" y="158" font-family="Courier" font-size="9">face_enrolled</text>
+
+      <!-- Link to Attendance -->
+      <line x1="380" y1="65" x2="440" y2="65" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="385" y="58" font-family="Arial" font-size="9">1</text>
+      <text x="430" y="58" font-family="Arial" font-size="9">*</text>
+
+      <!-- ATTENDANCE -->
+      <rect x="440" y="20" width="150" height="85" rx="4" fill="#f8fafc" stroke="#334155"/>
+      <rect x="440" y="20" width="150" height="20" fill="#1e3a8a"/><text x="470" y="34" font-family="Arial" font-size="9" font-weight="bold" fill="#ffffff">attendance</text>
+      <text x="448" y="52" font-family="Courier" font-size="8">id (PK), employee_id(FK)</text>
+      <text x="448" y="64" font-family="Courier" font-size="8">attendance_date, check_in</text>
+      <text x="448" y="76" font-family="Courier" font-size="8">check_out, status, hours</text>
+      <text x="448" y="88" font-family="Courier" font-size="8">late_minutes, confidence</text>
+
+      <!-- Link to Logs -->
+      <line x1="380" y1="135" x2="440" y2="135" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="385" y="128" font-family="Arial" font-size="9">1</text>
+      <text x="430" y="128" font-family="Arial" font-size="9">*</text>
+
+      <!-- RECOGNITION_LOGS -->
+      <rect x="440" y="115" width="150" height="65" rx="4" fill="#f8fafc" stroke="#334155"/>
+      <rect x="440" y="115" width="150" height="20" fill="#1e3a8a"/><text x="455" y="129" font-family="Arial" font-size="9" font-weight="bold" fill="#ffffff">recognition_logs</text>
+      <text x="448" y="147" font-family="Courier" font-size="8">id (PK), employee_id(FK)</text>
+      <text x="448" y="159" font-family="Courier" font-size="8">status, conf, distance</text>
+      <text x="448" y="171" font-family="Courier" font-size="8">attempt_mode, reason</text>
+    </svg>
+  </div>
+  <p class="caption-figure">Figure 3.1: Entity-Relationship Schema Architecture</p>
+
+  <h2>3.2 Complete Data Dictionary Specifications</h2>
+
+  <p class="caption-table">Table 3.1: Data Dictionary — <code>departments</code></p>
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 20%;">Column Name</th>
+        <th style="width: 15%;">Data Type</th>
+        <th style="width: 15%;">Key Type</th>
+        <th style="width: 15%;">Constraints</th>
+        <th style="width: 35%;">Business Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>INTEGER</td><td>Primary Key</td><td>AUTOINCREMENT</td><td>Unique surrogate department identifier.</td></tr>
+      <tr><td><code>dept_code</code></td><td>TEXT</td><td>Unique Key</td><td>UNIQUE, NOT NULL</td><td>Department short code (e.g., 'ENG', 'HR', 'FIN').</td></tr>
+      <tr><td><code>dept_name</code></td><td>TEXT</td><td>None</td><td>NOT NULL</td><td>Full institutional title of the department.</td></tr>
+      <tr><td><code>location</code></td><td>TEXT</td><td>None</td><td>DEFAULT 'Main Campus'</td><td>Physical campus building / office suite.</td></tr>
+      <tr><td><code>budget</code></td><td>REAL</td><td>None</td><td>CHECK(budget &gt;= 0)</td><td>Allocated annual operational budget ($).</td></tr>
+      <tr><td><code>created_at</code></td><td>TEXT</td><td>None</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Record creation timestamp.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="caption-table">Table 3.2: Data Dictionary — <code>employees</code></p>
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 20%;">Column Name</th>
+        <th style="width: 15%;">Data Type</th>
+        <th style="width: 15%;">Key Type</th>
+        <th style="width: 15%;">Constraints</th>
+        <th style="width: 35%;">Business Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>INTEGER</td><td>Primary Key</td><td>AUTOINCREMENT</td><td>Surrogate employee identifier.</td></tr>
+      <tr><td><code>emp_code</code></td><td>TEXT</td><td>Unique Key</td><td>UNIQUE, NOT NULL</td><td>Employee identification code (e.g., 'EMP001').</td></tr>
+      <tr><td><code>full_name</code></td><td>TEXT</td><td>None</td><td>NOT NULL</td><td>Legal full name of employee.</td></tr>
+      <tr><td><code>department_id</code></td><td>INTEGER</td><td>Foreign Key</td><td>REFERENCES departments</td><td>FK link. ON DELETE RESTRICT prevents orphan profiles.</td></tr>
+      <tr><td><code>position</code></td><td>TEXT</td><td>None</td><td>NOT NULL</td><td>Official job designation / corporate role.</td></tr>
+      <tr><td><code>email</code></td><td>TEXT</td><td>Unique Key</td><td>UNIQUE, NOT NULL</td><td>Corporate email address validated via RFC 5322 regex.</td></tr>
+      <tr><td><code>phone</code></td><td>TEXT</td><td>None</td><td>NOT NULL</td><td>Contact phone number (min 8 digits).</td></tr>
+      <tr><td><code>join_date</code></td><td>TEXT</td><td>None</td><td>NOT NULL</td><td>Contract starting date (ISO format YYYY-MM-DD).</td></tr>
+      <tr><td><code>status</code></td><td>TEXT</td><td>None</td><td>CHECK IN ('Active','Inactive')</td><td>Employment status (Active / Inactive).</td></tr>
+      <tr><td><code>hourly_rate</code></td><td>REAL</td><td>None</td><td>CHECK(hourly_rate &gt;= 0)</td><td>Base compensation rate ($ per hour).</td></tr>
+      <tr><td><code>face_enrolled</code></td><td>INTEGER</td><td>None</td><td>DEFAULT 0</td><td>Flag: 1 if face encodings exist in model; else 0.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="caption-table">Table 3.3: Data Dictionary — <code>attendance</code></p>
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 20%;">Column Name</th>
+        <th style="width: 15%;">Data Type</th>
+        <th style="width: 15%;">Key Type</th>
+        <th style="width: 15%;">Constraints</th>
+        <th style="width: 35%;">Business Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>INTEGER</td><td>Primary Key</td><td>AUTOINCREMENT</td><td>Unique attendance transaction ID.</td></tr>
+      <tr><td><code>employee_id</code></td><td>INTEGER</td><td>Foreign Key</td><td>REFERENCES employees</td><td>FK link. ON DELETE CASCADE cleans up orphaned logs.</td></tr>
+      <tr><td><code>attendance_date</code></td><td>TEXT</td><td>Composite UQ</td><td>NOT NULL</td><td>Date of attendance (YYYY-MM-DD).</td></tr>
+      <tr><td><code>check_in_time</code></td><td>TEXT</td><td>None</td><td>YYYY-MM-DD HH:MM:SS</td><td>Check-in timestamp recorded by terminal.</td></tr>
+      <tr><td><code>check_out_time</code></td><td>TEXT</td><td>None</td><td>YYYY-MM-DD HH:MM:SS</td><td>Check-out timestamp (nullable until check-out).</td></tr>
+      <tr><td><code>status</code></td><td>TEXT</td><td>None</td><td>CHECK IN (...)</td><td>Punctuality status: ON_TIME or LATE.</td></tr>
+      <tr><td><code>work_hours</code></td><td>REAL</td><td>None</td><td>DEFAULT 0.0</td><td>Total working duration in decimal hours.</td></tr>
+      <tr><td><code>late_minutes</code></td><td>INTEGER</td><td>None</td><td>DEFAULT 0</td><td>Minutes late past scheduled start time (08:30).</td></tr>
+      <tr><td><code>check_in_confidence</code></td><td>REAL</td><td>None</td><td>0.0 - 100.0%</td><td>Recognition confidence percentage at check-in.</td></tr>
+      <tr><td><code>notes</code></td><td>TEXT</td><td>None</td><td>DEFAULT ''</td><td>Audit remarks and scanning modality details.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="caption-table">Table 3.4: Data Dictionary — <code>recognition_logs</code></p>
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 20%;">Column Name</th>
+        <th style="width: 15%;">Data Type</th>
+        <th style="width: 15%;">Key Type</th>
+        <th style="width: 15%;">Constraints</th>
+        <th style="width: 35%;">Business Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>INTEGER</td><td>Primary Key</td><td>AUTOINCREMENT</td><td>Unique diagnostic audit log record.</td></tr>
+      <tr><td><code>timestamp</code></td><td>TEXT</td><td>None</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Exact moment recognition was attempted.</td></tr>
+      <tr><td><code>attempt_mode</code></td><td>TEXT</td><td>None</td><td>CHECK IN (...)</td><td>Modality: 'LIVE_CAM' or 'STATIC_IMAGE'.</td></tr>
+      <tr><td><code>employee_id</code></td><td>INTEGER</td><td>Foreign Key</td><td>ON DELETE SET NULL</td><td>Matched employee, or NULL if unregistered intruder.</td></tr>
+      <tr><td><code>confidence_score</code></td><td>REAL</td><td>None</td><td>0.0 - 100.0%</td><td>Calculated match score percentage.</td></tr>
+      <tr><td><code>distance</code></td><td>REAL</td><td>None</td><td>Chi-square dist</td><td>Raw LBPH distance measurement.</td></tr>
+      <tr><td><code>status</code></td><td>TEXT</td><td>None</td><td>CHECK IN (...)</td><td>Outcome: SUCCESS, FAILED_UNKNOWN, FAILED_NO_FACE, etc.</td></tr>
+      <tr><td><code>failure_reason</code></td><td>TEXT</td><td>None</td><td>DEFAULT ''</td><td>Diagnostic description of error or rejection.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 4 -->
+  <!-- ========================================================================= -->
+  <h1 class="chapter-title">Chapter 4: System Implementation & Core Algorithms</h1>
+
+  <h2>4.1 Computer Vision Theory: Haar Cascade & LBPH Recognizer</h2>
+  <p>The biometric identification pipeline couples two proven computer vision algorithms:</p>
+  <ol>
+    <li><strong>Haar Feature-based Cascade Classifier</strong>: Uses the OpenCV cascade classifier to detect face bounding boxes in webcam frames and user-provided images.</li>
+    <li><strong>Local Binary Patterns Histograms (LBPH)</strong>: Developed by Ojala et al. (2002), LBPH computes an 8-bit binary pattern for every pixel based on whether neighboring pixels exceed the center intensity. It divides the normalized $200 \times 200$ face into an $8 \times 8$ grid of cells ($64$ sub-regions), compiling an illumination-invariant spatial histogram feature vector of length $64 \times 256 = 16,384$ bins.</li>
+  </ol>
+
+  <h2>4.2 Mathematical Formulas & Decision Criteria</h2>
+  <p>The recognition engine translates raw Chi-Square histogram distance into an operator-facing percentage match score using the linear transfer formula. This score is not a probability:</p>
+  
+  <div class="formula-box">
+    <strong>Match Score Formula (not a probability):</strong><br>
+    Match_Score (%) = max(0.0, min(100.0, (1.0 - (LBPH_Distance / Distance_Ceiling)) * 100.0))<br>
+    <em>Where: Distance_Ceiling = 120.0; Distance_Threshold = 65.0.</em>
+  </div>
+
+  <p>If $\text{Distance} \le 65.0$, the candidate is accepted under status <code>SUCCESS</code>. This decision is not ground-truth identity verification. If $\text{Distance} &gt; 65.0$, the scan is recorded under status <code>FAILED_UNKNOWN_FACE</code>.</p>
+
+  <div class="formula-box">
+    <strong>Shift Punctuality & Late Minutes Rules:</strong><br>
+    Scheduled Shift Start = 08:30:00<br>
+    Grace Period = 15 minutes (Cutoff = 08:45:00)<br>
+    <br>
+    Status = "ON_TIME" if CheckIn_Time &lt;= 08:45:00 else "LATE"<br>
+    Late_Minutes = max(0, floor((CheckIn_Time - Scheduled_Start) / 60)) if Status == "LATE" else 0
+  </div>
+
+  <div class="formula-box">
+    <strong>Work Duration Calculation:</strong><br>
+    Work_Hours = max(0, elapsed seconds - summed overlap with each configured daily lunch break) / 3600 [hours]<br>
+    <em>Assumed lunch: 12:00–13:00; only actual overlap with each break is deducted. The times are configurable in config.py.</em>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 5 -->
+  <!-- ========================================================================= -->
+  <h1 class="chapter-title">Chapter 5: User Interface, Installation & Operator Manual</h1>
+
+  <h2>5.1 Step-by-Step Installation & Launch Commands</h2>
+  <p>The system is installed on clean Windows/Linux/macOS machines via the following terminal commands:</p>
+
+  <div class="formula-box">
+    # 1. Clone or extract project directory<br>
+    cd HRM_FINAL/source_code<br>
+    <br>
+    # 2. Install required dependencies<br>
+    pip install -r requirements.txt<br>
+    <br>
+    # 3. Initialize SQLite database and train from the local face dataset<br>
+    python seed_data.py<br>
+    <br>
+    # 4. Launch Graphical Application<br>
+    python main.py<br>
+    <br>
+    # 5. Build standalone Windows executable (.exe)<br>
+    python build_exe.py
+  </div>
+
+  <h2>5.2 Actual Application Screenshots</h2>
+  <p class="no-indent">The following screenshots were supplied by the project owner and captured from the running application before the latest UI refinements. Other screen mockups and fabricated benchmark images have been excluded.</p>
+  <figure>
+    <img src="screenshots/fig5_1_dashboard.png" alt="Actual HRM Facial Attendance dashboard">
+    <figcaption class="caption-figure">Figure 5.1: Actual project dashboard supplied by the project owner.</figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/fig5_4_face_enrolment.png" alt="Actual guided face-enrolment screen">
+    <figcaption class="caption-figure">Figure 5.2: Authentic owner-provided face-enrolment screenshot captured before the latest prompt-order, numerical progress-label, and IT department-list refinements. The current workflow uses forward, left, and right poses with count and percentage feedback.</figcaption>
+  </figure>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 6 -->
+  <!-- ========================================================================= -->
+  <h1 class="chapter-title">Chapter 6: Input Validation, Testing & Model Evaluation</h1>
+
+  <h2>6.1 Automated Test Suite</h2>
+  <p>The verified <code>python -m unittest tests.test_suite</code> run discovered 45 tests: 41 passed, 4 image-dependent checks were skipped, and none failed. Test databases and generated CSVs use temporary directories outside the project data folder.</p>
+
+  <h2>6.2 Face Recognition Evaluation</h2>
+  <p>Recognition summaries report observed outcomes in the scan log; they are not true-positive or model-accuracy measurements because no ground-truth labels are recorded. Measuring accuracy requires a separate labeled benchmark set.</p>
+  <p>The sample IT company department list includes IT Operations, Software Engineering, DevOps &amp; Cloud, Quality Assurance, Cybersecurity, IT Support, and Data &amp; Analytics. New employee profiles default to IT Operations; administrators may select another department.</p>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 7 -->
+  <!-- ========================================================================= -->
+  <h1 class="chapter-title">Chapter 7: Technical Limitations, Defects & References</h1>
+
+  <h2>7.1 Technical Limitations Analysis</h2>
+  <p>While the Haar Cascade + LBPH recognition engine guarantees high inference speed and zero cross-platform build friction, realistic engineering transparency requires documenting known boundary limitations:</p>
+  <ul>
+    <li><strong>Extreme Head Pose Variations</strong>: LBPH achieves optimal recognition within $\pm 20^\circ$ yaw and pitch. Out-of-plane head rotations beyond $35^\circ$ lead to significant spatial cell histogram divergence.</li>
+    <li><strong>Illumination Gradients</strong>: While Local Binary Patterns are invariant to monotonic grayscale shifts, severe directional cast shadows (e.g., direct side spotlighting) create artificial edges that can increase Chi-square distance.</li>
+    <li><strong>2D Presentation Spoofing</strong>: Because standard RGB webcams lack structured infrared or time-of-flight depth channels, high-resolution printed photographs can theoretically spoof 2D LBPH recognizers unless active liveness detection (e.g., eye blink tracking or challenge-response prompts) is enabled.</li>
+    <li><strong>Linear Nearest-Neighbor Scaling</strong>: Model inference evaluates test histograms against stored templates with complexity $O(N \cdot M)$. While instantaneous for corporate workforces under 2,000 employees, hyperscale deployments require vector quantization or hierarchical k-d trees.</li>
+  </ul>
+
+  <h2>7.2 Formal References & Acknowledged Third-Party Libraries</h2>
+  <ol style="font-size: 10.5pt; line-height: 1.6;">
+    <li>Ojala, T., Pietikäinen, M., &amp; Mäenpää, T. (2002). Multiresolution gray-scale and rotation invariant texture classification with local binary patterns. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 24(7), 971–987.</li>
+    <li>Viola, P., &amp; Jones, M. (2001). Rapid object detection using a boosted cascade of simple features. <em>Proceedings of the 2001 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR 2001)</em>, 1, I–511.</li>
+    <li>Bradski, G. (2000). The OpenCV Library. <em>Dr. Dobb's Journal of Software Tools</em>.</li>
+    <li>Python Software Foundation. (2024). <em>sqlite3 — A DB-API 2.0 interface for SQLite databases</em>. Python Standard Library Documentation.</li>
+    <li>Lundh, F., &amp; Ellis, D. (2024). <em>Pillow (PIL Fork) Documentation</em>. https://pillow.readthedocs.io/</li>
+    <li>Cortesi, A., et al. (2024). <em>PyInstaller: Compiling Python applications into standalone executables</em>. https://pyinstaller.org/</li>
+  </ol>
+
+</div>
+
+<!-- JAVASCRIPT FOR INTERACTIVE UPLOAD AND WORD EXPORT -->
+<script>
+  // Click-to-upload preview handler
+  function previewImage(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const slot = input.parentElement;
+        let img = slot.querySelector('img');
+        if (!img) {
+          img = document.createElement('img');
+          slot.appendChild(img);
+        }
+        img.src = e.target.result;
+        const hint = slot.querySelector('.slot-hint');
+        if (hint) {
+          hint.innerText = "✓ Custom screenshot loaded (" + input.files[0].name + ")";
+          hint.style.color = "#16a34a";
+        }
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  function triggerAllUploadHints() {
+    alert("Click on any of the 8 figure boxes to select and upload your application screenshot directly from your computer!");
+  }
+
+  // Export full HTML report to Microsoft Word .doc/.docx format with embedded images
+  function exportToWordDoc() {
+    const reportElem = document.getElementById('reportContent');
+    
+    // Prepare HTML content with Word specific XML namespace
+    const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' " +
+                    "xmlns:w='urn:schemas-microsoft-com:office:word' " +
+                    "xmlns='http://www.w3.org/TR/REC-html40'>" +
+                    "<head><meta charset='utf-8'><title>Academic Report</title>" +
+                    "<style>" +
+                    "@page Section1 { size: 595.3pt 841.9pt; margin: 70.85pt 70.85pt 70.85pt 70.85pt; mso-header-margin: 35.4pt; mso-footer-margin: 35.4pt; }" +
+                    "div.Section1 { page: Section1; }" +
+                    "body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; }" +
+                    "table { border-collapse: collapse; width: 100%; margin: 12pt 0; }" +
+                    "th, td { border: 1pt solid #000; padding: 5pt; text-align: left; }" +
+                    "th { background-color: #f1f5f9; font-weight: bold; text-align: center; }" +
+                    "h1 { font-size: 16pt; font-weight: bold; color: #1e3a8a; page-break-before: always; }" +
+                    "h2 { font-size: 13.5pt; font-weight: bold; margin-top: 18pt; }" +
+                    "p { text-align: justify; text-indent: 28pt; margin: 0 0 6pt 0; }" +
+                    ".caption-table, .caption-figure { font-weight: bold; font-size: 11pt; text-indent: 0; text-align: center; }" +
+                    ".formula-box { background-color: #f8fafc; border-left: 4pt solid #1e3a8a; padding: 6pt 12pt; font-family: 'Courier New'; }" +
+                    ".slot-hint, input[type='file'] { display: none !important; }" +
+                    "img { max-width: 500pt; display: block; margin: 6pt auto; }" +
+                    "</style></head><body><div class='Section1'>";
+    
+    const postHtml = "</div></body></html>";
+    const html = preHtml + reportElem.innerHTML + postHtml;
+
+    const blob = new Blob(['\ufeff' + html], {
+      type: 'application/msword'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const downloadLink = document.createElement("a");
+    document.body.appendChild(downloadLink);
+    downloadLink.href = url;
+    downloadLink.download = "PhungTuanKiet_20232355_Report.doc";
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>

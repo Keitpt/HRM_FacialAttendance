@@ -1,0 +1,5 @@
+Emp Code,Full Name,Department,Position,Email,Phone,Join Date,Status,Hourly Rate
+CSV1001,Alex Sample,ENG,Software Engineer,alex.sample@example.com,0000000101,2025-01-15,Active,30.50
+CSV1002,Jamie Sample,OPS,IT Support Specialist,jamie.sample@example.com,0000000102,2025-02-01,Active,25.00
+CSV1003,Taylor Sample,QA,Quality Analyst,taylor.sample@example.com,0000000103,2025-03-10,Active,28.75
+CSV1004,Morgan Sample,DATA,Data Analyst,morgan.sample@example.com,0000000104,2025-04-05,Inactive,32.00

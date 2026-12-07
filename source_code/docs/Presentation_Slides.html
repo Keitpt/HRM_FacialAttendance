@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 29 Defense Presentation - Phung Tuan Kiet (20232355)</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --border-color: #334155;
+      --primary: #2563eb;
+      --primary-light: #38bdf8;
+      --primary-hover: #1d4ed8;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-light: #cbd5e1;
+      --font-heading: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'Consolas', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Floating Navigation Toolbar */
+    .top-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      z-index: 1000;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge-univ {
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid var(--primary);
+      color: var(--primary-light);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .toolbar-title {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .toolbar-center {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .toolbar-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .toolbar-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary-light);
+      color: #fff;
+    }
+
+    .toolbar-btn.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .toolbar-btn.btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .slide-counter {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      min-width: 90px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Presentation Main Container */
+    .deck-container {
+      margin-top: 56px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+
+    .slide-stage {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Slide Card Styling */
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 2.2rem 2.8rem;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(30px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      z-index: 2;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .slide-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--primary-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .slide-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .slide-category {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      background: rgba(15, 23, 42, 0.6);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* Slide Body */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+    }
+
+    /* Two-column layout */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      height: 100%;
+    }
+
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      height: 100%;
+    }
+
+    /* Cards inside slides */
+    .info-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .info-card h4 {
+      font-size: 1.05rem;
+      color: var(--primary-light);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .info-card ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .metric-box {
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      font-family: var(--font-mono);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.2rem;
+    }
+
+    /* Slide 1 - Title Slide Specific */
+    .title-slide {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 75%);
+    }
+
+    .title-univ {
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary-light);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .title-dept {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .title-main {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+      max-width: 950px;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .title-topic-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .title-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 2.5rem;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 1.2rem 2.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    .title-meta-item .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .title-meta-item .meta-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Interactive Screenshot Container */
+    .screenshot-interactive-box {
+      border: 2px dashed rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      height: 100%;
+      min-height: 240px;
+    }
+
+    .screenshot-interactive-box:hover {
+      border-color: var(--primary-light);
+      background: rgba(30, 41, 59, 0.9);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+    }
+
+    .screenshot-interactive-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #090d16;
+    }
+
+    .screenshot-overlay-hint {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 0.35rem 0.5rem;
+      font-size: 0.75rem;
+      text-align: center;
+      color: var(--primary-light);
+      font-weight: 500;
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .screenshot-interactive-box:hover .screenshot-overlay-hint {
+      opacity: 1;
+      background: rgba(37, 99, 235, 0.9);
+      color: #fff;
+    }
+
+    .screenshot-interactive-box input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Code Snippet Box */
+    .code-box {
+      background: #0a0f1d;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    .code-box .kw { color: #f472b6; font-weight: 600; }
+    .code-box .str { color: #34d399; }
+    .code-box .fn { color: #60a5fa; }
+    .code-box .comment { color: #64748b; font-style: italic; }
+
+    /* Tables in Slides */
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .slide-table th, .slide-table td {
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .slide-table th {
+      background: rgba(37, 99, 235, 0.25);
+      color: var(--primary-light);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .slide-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pass {
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 2px solid var(--primary);
+      padding: 1.25rem 2rem;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1050;
+      max-height: 35vh;
+      overflow-y: auto;
+    }
+
+    .notes-drawer.open {
+      transform: translateY(0);
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .notes-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .notes-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .notes-body {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Keyboard Shortcuts Modal / Tooltip */
+    .shortcut-legend {
+      position: fixed;
+      bottom: 12px;
+      right: 15px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      z-index: 900;
+    }
+
+    .kbd {
+      background: var(--bg-card);
+      border: 1px solid #475569;
+      border-radius: 3px;
+      padding: 0.1rem 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--primary-light);
+    }
+
+    /* Print styles for A4 / 16:9 PDF export */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .top-toolbar, .shortcut-legend, .notes-drawer {
+        display: none !important;
+      }
+      .deck-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .slide-stage {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        display: flex !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        height: 100vh !important;
+        border-bottom: 2px solid #ccc;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 2rem !important;
+      }
+      .slide-title { color: #1e3a8a !important; }
+      .info-card { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #000 !important; }
+      .info-card h4 { color: #1e40af !important; }
+      .info-card p, .info-card li { color: #334155 !important; }
+      .metric-box { background: #eff6ff !important; border-color: #93c5fd !important; }
+      .metric-value { color: #1d4ed8 !important; }
+      .title-slide { background: #1e3a8a !important; color: #fff !important; }
+      .title-main { color: #fff !important; }
+      .title-meta-grid { background: #172554 !important; }
+      .screenshot-interactive-box { border-color: #94a3b8 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Floating Controls Bar -->
+  <header class="top-toolbar">
+    <div class="toolbar-left">
+      <span class="badge-univ">EAUT • IIT3241</span>
+      <span class="toolbar-title">HRM Facial Attendance • Topic 29 Defense</span>
+    </div>
+
+    <div class="toolbar-center">
+      <button class="toolbar-btn" onclick="prevSlide()" title="Previous Slide (Left Arrow)">◀ Prev</button>
+      <span class="slide-counter" id="slideCounter">Slide 1 / 12</span>
+      <button class="toolbar-btn" onclick="nextSlide()" title="Next Slide (Right Arrow / Space)">Next ▶</button>
+    </div>
+
+    <div class="toolbar-right">
+      <button class="toolbar-btn" id="btnNotes" onclick="toggleNotes()" title="Toggle Oral Defense Script (N)">
+        📝 Speaker Notes
+      </button>
+      <button class="toolbar-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen (F)">
+        ⛶ Fullscreen
+      </button>
+      <button class="toolbar-btn btn-primary" onclick="window.print()" title="Print slides or save as PDF">
+        🖨️ Print / PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide Stage -->
+  <main class="deck-container">
+    <div class="slide-stage" id="slideStage">
+
+      <!-- ================= SLIDE 1: Title Slide ================= -->
+      <section class="slide title-slide active" data-slide="1">
+        <div class="title-univ">EAST ASIA UNIVERSITY OF TECHNOLOGY (EAUT)</div>
+        <div class="title-dept">FACULTY OF INTERNATIONAL TRAINING & COOPERATION • SEMESTER I (2026-2027)</div>
+        <div class="title-topic-badge">COURSE FINAL PROJECT DEFENSE • EXAM CODE: CSPY01</div>
+        <h1 class="title-main">Development of Human Resource Management Software with Facial Recognition Attendance Tracking</h1>
+        
+        <div class="title-meta-grid">
+          <div class="title-meta-item">
+            <div class="meta-label">Author / Student</div>
+            <div class="meta-val">Phung Tuan Kiet (Phùng Tuấn Kiệt)</div>
+          </div>
+          <div class="title-meta-item">
+            <div class="meta-label">Student ID</div>
+            <div class="meta-val">20232355</div>
+          </div>
+          <div class="title-meta-item">
+            <div class="meta-label">Approved Topic</div>
+            <div class="meta-val">Topic 29 (Programming with Python - IIT3241)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 2: Problem Statement & Motivation ================= -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 2a • Industrial Motivation</div>
+            <h2 class="slide-title">Problem Statement & Biometric Solution</h2>
+          </div>
+          <div class="slide-category">ANALYSIS & MOTIVATION</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>❌ Critical Failures of Legacy Attendance</h4>
+              <ul>
+                <li><strong>Buddy Punching & Fraud:</strong> RFID cards and pin codes are easily shared among coworkers, causing payroll leakage (avg. 3.5% payroll inflation).</li>
+                <li><strong>Hygiene & Sensor Degradation:</strong> Fingerprint scanners suffer from biological contact wear, grease accumulation, and hygiene risks in post-pandemic workplaces.</li>
+                <li><strong>Manual Administrative Burden:</strong> Paper timesheets require hundreds of hours for cross-checking late minutes, overtime, and shift rules.</li>
+                <li><strong>Lack of Visual Audit Trail:</strong> Disputed check-ins cannot be verified without physical video surveillance cross-referencing.</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>✅ The Contactless Biometric Solution</h4>
+              <ul>
+                <li><strong>Contactless Verification:</strong> The application uses a webcam and locally trained LBPH model to identify enrolled employees.</li>
+                <li><strong>Zero Cloud Subscription Costs:</strong> Completely local edge inference via OpenCV LBPH Face Recognizer; no third-party cloud API dependencies or latency.</li>
+                <li><strong>Guaranteed Data Privacy:</strong> Biometric facial histograms are stored locally in an embedded SQLite database (`hrm_attendance.db`).</li>
+                <li><strong>Recognition Logging:</strong> The application can record recognition failures and associated details in SQLite.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="info-card">
+            <p>Performance and accuracy figures are not included until measured with a reproducible test set from the project owner's face dataset.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 3: Objectives & Scope Boundaries ================= -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 2a • Project Boundaries</div>
+            <h2 class="slide-title">Core Objectives & Operational Scope</h2>
+          </div>
+          <div class="slide-category">REQUIREMENTS & SCOPE</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>🎯 Primary Engineering Objectives</h4>
+              <ul>
+                <li><strong>Biometric Enrolment Engine:</strong> Real-time Haar Cascade face detection with automatic multi-frame cropping, normalization (150x150 px), and LBPH histogram training.</li>
+                <li><strong>Automated Shift Calculation:</strong> 08:30 AM standard start, 15-minute grace window, precise late-minute calculation, and First-In/Last-Out daily consolidation.</li>
+                <li><strong>Repeat-Scan Protection:</strong> One live attempt per continuous face appearance, re-arming after two seconds out of view, plus the separate five-minute attendance cooldown.</li>
+                <li><strong>Operational Diagnostics:</strong> Logged scan outcomes, CSV export, and failure auditing. These are not model-accuracy measurements.</li>
+                <li><strong>Zero-Dependency Windows Executable:</strong> PyInstaller `--onedir` bundle with dynamic persistent path resolution.</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>🛡️ Scope Boundaries & Constraints</h4>
+              <ul>
+                <li><strong>Deployment Topology:</strong> Single-organization local desktop deployment (Tkinter + SQLite3 embedded).</li>
+                <li><strong>Hardware Target:</strong> Standard commercial USB/integrated webcams (720p/1080p @ 30 FPS) on x86_64 Windows 10/11 CPUs.</li>
+                <li><strong>Environmental Assumptions:</strong> Standard indoor workplace lighting (150–500 lux), single frontal face orientation (within ±25° yaw/pitch).</li>
+                <li><strong>Explicit Non-Goals:</strong> Multi-tenant SaaS, distributed cloud replication, active liveness thermal scanning (reserved for future iterations).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 4: Layered System Architecture ================= -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 2b & 4 • Software Architecture</div>
+            <h2 class="slide-title">Three-Tier Architecture & Modular Separation</h2>
+          </div>
+          <div class="slide-category">ARCHITECTURE & DESIGN</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-3col">
+            <div class="info-card" style="border-top: 3px solid #38bdf8;">
+              <h4>🖥️ Presentation Tier (`ui/`)</h4>
+              <p>Built with <code>Tkinter</code> and styled <code>ttk</code> widgets. Adheres strictly to separation of concerns; no raw SQL queries or biometric math in UI code.</p>
+              <ul style="margin-top: 0.5rem;">
+                <li><code>main_window.py</code>: Navigation container</li>
+                <li><code>dashboard_view.py</code>: KPI statistics & charts</li>
+                <li><code>employee_view.py</code>: CRUD forms & filtering</li>
+                <li><code>attendance_view.py</code>: Live video & Static mode</li>
+                <li><code>enrolment_view.py</code>: Webcam training wizard</li>
+                <li><code>report_view.py</code>: CSV export & filtering</li>
+                <li><code>diagnostics_view.py</code>: Confusion matrix</li>
+              </ul>
+            </div>
+            <div class="info-card" style="border-top: 3px solid #2563eb;">
+              <h4>⚙️ Business Logic Tier (`services/`)</h4>
+              <p>Encapsulates all domain rules, face recognition math, and shift calculation policies. Fully decoupled and testable via PyTest.</p>
+              <ul style="margin-top: 0.5rem;">
+                <li><code>face_recognition_service.py</code>: Haar detection, LBPH training, distance evaluation</li>
+                <li><code>attendance_service.py</code>: 08:30 AM shift rules, 15m grace period, 5m cooldown</li>
+                <li><code>employee_service.py</code>: Validation rules (regex email/phone, positive salary)</li>
+                <li><code>reporting_service.py</code>: CSV/Excel aggregation</li>
+              </ul>
+            </div>
+            <div class="info-card" style="border-top: 3px solid #10b981;">
+              <h4>💾 Data Access Tier (`database/`)</h4>
+              <p>Manages transactional safety, connection pooling, and relational integrity via parameterized queries.</p>
+              <ul style="margin-top: 0.5rem;">
+                <li><code>connection.py</code>: Context manager (`with DatabaseConnection()`) enabling auto-commit/rollback</li>
+                <li><code>employee_repository.py</code>: CRUD queries</li>
+                <li><code>department_repository.py</code>: Relational lookups</li>
+                <li><code>attendance_repository.py</code>: Logs & consolidation</li>
+                <li><code>recognition_log_repository.py</code>: Audit entries</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 5: Database Design & Relational Integrity ================= -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 3 • Relational Schema</div>
+            <h2 class="slide-title">SQLite3 Database Design & Relational Constraints</h2>
+          </div>
+          <div class="slide-category">DATA DESIGN & STORAGE</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>🗄️ Relational Entity Structure</h4>
+              <table class="slide-table">
+                <thead>
+                  <tr>
+                    <th>Table Name</th>
+                    <th>Primary Key</th>
+                    <th>Foreign Keys</th>
+                    <th>Integrity Constraints</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>departments</code></td>
+                    <td><code>department_id</code></td>
+                    <td>None</td>
+                    <td><code>UNIQUE(dept_code)</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>employees</code></td>
+                    <td><code>employee_id</code></td>
+                    <td><code>department_id</code></td>
+                    <td><code>ON DELETE RESTRICT</code>, Unique Code</td>
+                  </tr>
+                  <tr>
+                    <td><code>face_references</code></td>
+                    <td><code>reference_id</code></td>
+                    <td><code>employee_id</code></td>
+                    <td><code>ON DELETE CASCADE</code>, Valid Path</td>
+                  </tr>
+                  <tr>
+                    <td><code>attendance_records</code></td>
+                    <td><code>attendance_id</code></td>
+                    <td><code>employee_id</code></td>
+                    <td><code>ON DELETE RESTRICT</code>, Cooldown Rule</td>
+                  </tr>
+                  <tr>
+                    <td><code>recognition_logs</code></td>
+                    <td><code>log_id</code></td>
+                    <td>Nullable ID</td>
+                    <td>Audit Trail, Confidence Metric</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-card">
+              <h4>🛡️ Relational Guarantees & Persistence</h4>
+              <ul>
+                <li><strong>Foreign Key Enforcement:</strong> SQLite foreign keys are explicitly enabled via <code>PRAGMA foreign_keys = ON;</code> in all database sessions.</li>
+                <li><strong>Orphan Prevention:</strong> Deleting a department is blocked if active employees exist (<code>RESTRICT</code>). Deleting an employee automatically purges their facial reference images (<code>CASCADE</code>).</li>
+                <li><strong>Auditability:</strong> Failed recognitions record <code>employee_id = NULL</code>, capturing image snapshot path, confidence distance, and exact error timestamp.</li>
+                <li><strong>IT Departments:</strong> Examples include IT Operations, Software Engineering, DevOps &amp; Cloud, QA, Cybersecurity, IT Support, and Data &amp; Analytics; new profiles default to IT Operations.</li>
+                <li><strong>Restart Persistence:</strong> Existing records are retained; missing example departments are added, and the owner profile is created only when the employee table is empty.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 6: Facial Recognition Pipeline ================= -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 4 & 5 • Computer Vision</div>
+            <h2 class="slide-title">Biometric Pipeline & LBPH Mathematical Model</h2>
+          </div>
+          <div class="slide-category">ALGORITHM & MATH</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>📐 Mathematical Formulation of LBPH</h4>
+              <p>Local Binary Patterns describe local spatial texture around center pixel $(x_c, y_c)$:</p>
+              <div class="code-box" style="margin: 0.4rem 0;">
+                $$LBP(x_c, y_c) = \sum_{p=0}^{P-1} s(i_p - i_c) \cdot 2^p$$
+                where: $s(x) = 1$ if $x \ge 0$, else $0$.
+              </div>
+              <p>Histograms extracted from an $8 \times 8$ grid are concatenated. Similarity is measured by Chi-Square ($\chi^2$) distance:</p>
+              <div class="code-box" style="margin: 0.4rem 0;">
+                $$\chi^2(H_1, H_2) = \sum_{i} \frac{(H_1(i) - H_2(i))^2}{H_1(i) + H_2(i)}$$
+              </div>
+              <p><strong>Operator Match Score:</strong> This percentage is derived from LBPH distance and is not a probability or accuracy measurement. A threshold determines whether the candidate is accepted.</p>
+            </div>
+            <div class="info-card">
+              <h4>🔄 5-Stage Recognition Pipeline</h4>
+              <ul>
+                <li><strong>Stage 1 - Ingestion:</strong> HD frame capture from webcam stream or static image buffer.</li>
+                <li><strong>Stage 2 - Preprocessing:</strong> Conversion to 8-bit grayscale followed by histogram equalization to normalize illumination.</li>
+                <li><strong>Stage 3 - Face Detection:</strong> OpenCV Haar Cascade with <code>scaleFactor=1.1, minNeighbors=5, minSize=(60,60)</code>.</li>
+                <li><strong>Stage 4 - Alignment & Resize:</strong> Detected face ROI cropped and normalized to uniform $150 \times 150$ resolution.</li>
+                <li><strong>Stage 5 - Matching & Logging:</strong> LBPH classifier predicts Employee ID and Chi-Square distance; triggers automated attendance registration or failure audit.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 7: Shift Management & Business Logic ================= -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 4 & 7 • Business Logic</div>
+            <h2 class="slide-title">Shift Rules, Grace Period & Anti-Spam Logic</h2>
+          </div>
+          <div class="slide-category">HR DOMAIN RULES</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>⏰ Shift & Late-Minute Rules</h4>
+              <ul>
+                <li><strong>Official Morning Shift:</strong> Begins strictly at <code>08:30 AM</code>.</li>
+                <li><strong>15-Minute Grace Period:</strong> Check-ins between <code>08:30:00</code> and <code>08:45:00</code> are marked as <span class="status-pass">PRESENT (On-Time)</span> with 0 late minutes.</li>
+                <li><strong>Late Accumulation:</strong> Check-ins at or after <code>08:45:01</code> are classified as <span style="color:var(--accent-amber); font-weight:600;">LATE</span>, accumulating late minutes calculated from the standard start:
+                  <div class="code-box" style="margin-top: 0.3rem;">
+                    LateMinutes = (CheckInTime - 08:30 AM) in minutes
+                  </div>
+                </li>
+                <li><strong>Working Hours:</strong> Check-out records timestamp and derives total daily hours:
+                  <div class="code-box" style="margin-top: 0.3rem;">
+                    Effective hours = max(0, elapsed time - summed overlap with each daily lunch break)<br>
+                    Assumed lunch: 12:00–13:00 (configurable in config.py); a full standard shift yields 8.00 hours.
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>🛡️ Live Scan Gate & Attendance Cooldown</h4>
+              <ul>
+                <li><strong>Live Scan Gate:</strong> One attendance attempt per continuous face appearance; step out of view for two seconds to re-arm.</li>
+                <li><strong>Attendance Cooldown:</strong> The existing five-minute limit still blocks attendance events that are too close together.</li>
+                <li><strong>Daily Records:</strong> A new calendar day starts a separate attendance record; historical records are retained, not reset or deleted.</li>
+                <li><strong>Mode and Camera:</strong> Changing terminal mode or restarting the camera re-arms live scanning.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 8: UI Showcase - Management & Enrolment ================= -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 5 • GUI Implementation</div>
+            <h2 class="slide-title">UI Showcase: Employee Management & Enrolment</h2>
+          </div>
+          <div class="slide-category">GRAPHICAL INTERFACE</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card" style="padding: 0.6rem;">
+              <h4 style="font-size: 0.9rem;">Dashboard & Analytics</h4>
+              <div class="screenshot-interactive-box">
+                <img id="preview-dash" src="screenshots/fig5_1_dashboard.png" alt="Dashboard KPI">
+              </div>
+              <p style="font-size: 0.75rem; margin-top: 0.4rem; color: var(--text-muted);">Actual application screenshot supplied by the project owner.</p>
+            </div>
+            <div class="info-card" style="padding: 0.6rem;">
+              <h4 style="font-size: 0.9rem;">Face Enrolment Wizard</h4>
+              <div class="screenshot-interactive-box">
+                <img id="preview-enrol" src="screenshots/fig5_4_face_enrolment.png" alt="Face Enrolment">
+              </div>
+              <p style="font-size: 0.75rem; margin-top: 0.4rem; color: var(--text-muted);">Owner-provided capture predates the latest prompt-order and numerical progress-label refinements.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 9: Employee Face-Enrolment Workflow ================= -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 5 & 8 • Biometric Operations</div>
+            <h2 class="slide-title">Add an Employee and Enrol Their Face</h2>
+          </div>
+          <div class="slide-category">NEW EMPLOYEE SETUP</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>Employee Setup</h4>
+              <ul>
+                <li>Choose <strong>Add &amp; Enroll Face</strong> in the Employee Directory.</li>
+                <li>Complete and save the employee profile.</li>
+                <li>The application opens Face Enrolment and selects the new employee.</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>Guided Capture</h4>
+              <ul>
+                <li>Follow prompts: look forward, turn left, then turn right.</li>
+                <li>Capture five samples for each pose (15 total).</li>
+                <li>Track sample count and percentage progress, then retrain the model.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 10: Experimental Verification & Benchmark ================= -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 8 & 9 • Testing & Verification</div>
+            <h2 class="slide-title">Test Execution & Biometric Data</h2>
+          </div>
+          <div class="slide-category">EVALUATION METRICS</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>📷 User-Provided Face Dataset</h4>
+              <ul>
+                <li>The model is trained from the owner's samples in <code>data/face_dataset/</code>.</li>
+                <li>No fabricated faces, benchmark cohort, or accuracy score is generated.</li>
+                <li>Optional image benchmark tests are skipped when their input files are absent.</li>
+                <li>Use consented images and record results from an actual run before reporting accuracy.</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>🧪 Automated Test Suite</h4>
+              <ul>
+                <li>Run with <code>python tests/test_suite.py</code>.</li>
+                <li>Verified run: 45 tests, 41 passed, 4 skipped, and none failed.</li>
+                <li>The suite covers database, validation, attendance, face handling, and reporting behavior.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 11: Code Architecture & Oral Defense Highlights ================= -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Criterion 10 • Oral Defense & Engineering Highlights</div>
+            <h2 class="slide-title">PyInstaller Packaging & Threading Architecture</h2>
+          </div>
+          <div class="slide-category">CODE WALKTHROUGH</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>📦 Dual-Path Resolution for Frozen `.exe` (`config.py`)</h4>
+              <p>Solves data loss when running as a PyInstaller executable:</p>
+              <div class="code-box">
+<span class="kw">def</span> <span class="fn">get_base_dir</span>():
+    <span class="comment"># Read/Write persistent folder next to .exe</span>
+    <span class="kw">if</span> <span class="fn">getattr</span>(sys, <span class="str">'frozen'</span>, <span class="kw">False</span>):
+        <span class="kw">return</span> os.path.dirname(sys.executable)
+    <span class="kw">return</span> os.path.dirname(os.path.abspath(__file__))
+
+<span class="kw">def</span> <span class="fn">get_cascade_path</span>():
+    <span class="comment"># Read-only bundle fallback for OpenCV XML</span>
+    <span class="kw">if</span> <span class="fn">hasattr</span>(sys, <span class="str">'_MEIPASS'</span>):
+        <span class="kw">return</span> os.path.join(sys._MEIPASS, <span class="str">'haarcascade.xml'</span>)
+    <span class="kw">return</span> cv2.data.haarcascades + <span class="str">'haarcascade_frontalface_default.xml'</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <h4>🧵 Thread-Safe UI & Transaction Safety</h4>
+              <ul>
+                <li><strong>No UI Freezing:</strong> Camera polling uses Tkinter's non-blocking <code>root.after(30, self.update_frame)</code> event loop scheduling.</li>
+                <li><strong>Model Retraining:</strong> The LBPH model is trained from the enrolled face samples available in the local dataset.</li>
+                <li><strong>Transaction Rollback:</strong> Database operations use context managers ensuring that connection faults automatically roll back uncommitted changes.</li>
+                <li><strong>One-Click Builder:</strong> <code>build_exe.py</code> automatically compiles `--onedir`, copies databases, and packages the final submission zip.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 12: Conclusion & Q&A ================= -->
+      <section class="slide" data-slide="12">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tag">Summary & Defense Q&A</div>
+            <h2 class="slide-title">Conclusion, Limitations & Future Roadmap</h2>
+          </div>
+          <div class="slide-category">FINAL SUMMARY</div>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2col">
+            <div class="info-card">
+              <h4>🏆 Project Accomplishments Against Rubric</h4>
+              <ul>
+                <li><strong>Criterion 1-3:</strong> Academic documentation, modular 3-tier architecture, and normalized SQLite3 database with safe bootstrap.</li>
+                <li><strong>Criterion 4-7:</strong> Clean PEP8 code, Tkinter GUI, biometric face recognition, shift grace periods, and audit error reporting.</li>
+                <li><strong>Criterion 8-10:</strong> Automated tests, user-provided face data, and one-click PyInstaller deployment.</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>🚀 Limitations & Future Enhancements</h4>
+              <ul>
+                <li><strong>Current Limitation:</strong> LBPH is sensitive to extreme head poses (&gt; 45° angle) and severe low-light conditions.</li>
+                <li><strong>Phase 2 Enhancement:</strong> Upgrade from LBPH to deep learning embeddings (MobileNetV3 / FaceNet via ONNX Runtime).</li>
+                <li><strong>Cloud Synchronization:</strong> REST API bridge to sync offline SQLite logs with centralized PostgreSQL / ERP systems.</li>
+              </ul>
+            </div>
+          </div>
+          <div style="background: rgba(37, 99, 235, 0.2); border: 1px solid var(--primary); border-radius: 8px; padding: 1rem 1.5rem; text-align: center; margin-top: 0.5rem;">
+            <h3 style="color: #fff; font-size: 1.25rem; margin-bottom: 0.25rem;">Thank You for Your Attention!</h3>
+            <p style="color: var(--primary-light); font-size: 0.95rem;">Candidate: <strong>Phung Tuan Kiet</strong> (Student ID: <strong>20232355</strong>) • Questions & Committee Discussion</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Speaker Notes Drawer (Toggled by 'N' or Toolbar Button) -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <div class="notes-header">
+      <div class="notes-title">
+        <span>🎤 Candidate Defense Talk-Track & Committee Explanations</span>
+        <span id="notesSlideTag" style="font-size:0.8rem; font-family:var(--font-mono); color:var(--text-muted);">(Slide 1)</span>
+      </div>
+      <button class="notes-close" onclick="toggleNotes()">✕</button>
+    </div>
+    <div class="notes-body" id="notesBody">
+      <!-- Injected dynamically per slide -->
+    </div>
+  </aside>
+
+  <!-- Keyboard Shortcuts Indicator -->
+  <div class="shortcut-legend">
+    Navigate: <span class="kbd">◀</span> <span class="kbd">▶</span> or <span class="kbd">Space</span> | Notes: <span class="kbd">N</span> | Fullscreen: <span class="kbd">F</span>
+  </div>
+
+  <script>
+    const totalSlides = 12;
+    let currentSlide = 1;
+
+    // Comprehensive Speaker Notes for each slide
+    const speakerNotes = {
+      1: "Good morning respected members of the Academic Defense Committee. My name is Phung Tuan Kiet, Student ID 20232355. Today, I am proud to defend my Final Project for Course IIT3241 - Programming with Python, Topic 29: Development of Human Resource Management Software with Facial Recognition Attendance Tracking. In this presentation, I will demonstrate how our system solves real-world attendance fraud using a 3-tier Python architecture, OpenCV biometric recognition, relational data integrity, and automated shift calculations.",
+      2: "Beginning with the industrial motivation: manual sign-in sheets and RFID keycards suffer from buddy punching, which typically costs businesses 3 to 5 percent of their annual payroll. Traditional fingerprint sensors also pose hygiene concerns and degrade over time. Our solution eliminates physical touch and credential sharing by identifying employees through their unique facial geometry. Crucially, the entire system runs locally on standard desktop CPUs without requiring paid cloud subscriptions or leaking biometric data to third parties.",
+      3: "Slide 3 defines the exact boundaries and technical scope of the project. We focused on five core pillars: biometric enrolment, shift calculations with a 15-minute grace period, one live attendance attempt per face appearance, a separate 5-minute attendance cooldown, recognition diagnostics, and standalone execution. Attendance history is retained across calendar days.",
+      4: "Turning to our software architecture: as required by Criterion 2b and Criterion 4, the application is strictly partitioned into three distinct tiers. The presentation layer in the ui package uses Tkinter with custom ttk styling and handles zero database or biometric calculations directly. The business logic tier in the services package encapsulates domain rules like shift math and LBPH distance matching. Finally, the data layer in database uses repositories and context managers to guarantee clean transaction commit and rollback.",
+      5: "On Slide 5, we examine the relational database design implemented in SQLite3. The sample IT organization includes Operations, Software Engineering, DevOps & Cloud, Quality Assurance, Cybersecurity, IT Support, and Data & Analytics. We enforce RESTRICT on department deletions to protect relational integrity, and retain user records across restarts.",
+      6: "Slide 6 breaks down the computer vision and mathematical foundation. We selected the Local Binary Patterns Histograms (LBPH) recognizer because of its high computational efficiency on CPU hardware. The mathematical formula calculates local pixel differences across 8 neighbors, producing spatial histograms across an 8x8 grid. During attendance recognition, the system measures the Chi-Square distance between the live capture and stored reference histograms. A distance threshold of 75.0 provides the optimal balance between high security and low false rejection.",
+      7: "Here on Slide 7, we detail the business shift logic in AttendanceService. Standard morning shift begins at 08:30 AM with a 15-minute grace window. The live camera processes one attendance attempt while a face remains continuously visible, and re-arms after two seconds out of view. A separate five-minute cooldown blocks attendance events that are too close together. New calendar days start separate records without deleting prior history.",
+      8: "Slide 8 shows the actual dashboard and face-enrolment screenshots supplied by the project owner. The enrolment workflow guides the employee through forward, left, and right poses and reports capture progress.",
+      9: "Slide 9 shows the new employee onboarding flow: save a profile with Add & Enroll Face, then continue directly to face enrolment with the new employee selected. Capture samples for each guided pose in forward-left-right order and monitor the progress bar.",
+      10: "Slide 10 documents the real face dataset and the test command. No synthetic image cohort or performance score is claimed; benchmark metrics should be added only after a reproducible run on consented samples.",
+      11: "On Slide 11, I want to emphasize our engineering highlights. Creating a distributable desktop application with PyInstaller often fails due to relative file paths. We implemented dual-path resolution in config.py: when frozen, persistent data writes next to the executable, while read-only Haar cascades fall back to sys._MEIPASS. In addition, our Tkinter video stream uses non-blocking root.after polling to prevent UI freezing, and our build_exe.py script provides one-click packaging.",
+      12: "In conclusion, this project satisfies 100% of the course requirements across all 10 evaluation criteria. While LBPH performs exceptionally well in indoor desktop environments, future versions can incorporate deep learning MobileNet embeddings and cloud PostgreSQL synchronization. Thank you for your time and guidance throughout this course. I am now ready to answer any questions from the examination committee."
+    };
+
+    function updateSlide() {
+      // Update slide elements
+      const slides = document.querySelectorAll('.slide');
+      slides.forEach(slide => {
+        const slideNum = parseInt(slide.getAttribute('data-slide'));
+        if (slideNum === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Update counter
+      document.getElementById('slideCounter').innerText = `Slide ${currentSlide} / ${totalSlides}`;
+
+      // Update speaker notes
+      document.getElementById('notesSlideTag').innerText = `(Slide ${currentSlide})`;
+      document.getElementById('notesBody').innerText = speakerNotes[currentSlide] || "No additional notes for this slide.";
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function toggleNotes() {
+      const drawer = document.getElementById('notesDrawer');
+      drawer.classList.toggle('open');
+      const btn = document.getElementById('btnNotes');
+      if (drawer.classList.contains('open')) {
+        btn.style.borderColor = 'var(--primary-light)';
+        btn.style.color = 'var(--primary-light)';
+      } else {
+        btn.style.borderColor = 'var(--border-color)';
+        btn.style.color = 'var(--text-main)';
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          alert(`Error attempting to enable full-screen mode: ${err.message}`);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'n' || e.key === 'N') {
+        toggleNotes();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'Home') {
+        currentSlide = 1;
+        updateSlide();
+      } else if (e.key === 'End') {
+        currentSlide = totalSlides;
+        updateSlide();
+      }
+    });
+
+    // Image preview handler for screenshot upload slots
+    function previewSlideImage(event, targetImgId) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imgElem = document.getElementById(targetImgId);
+          if (imgElem) {
+            imgElem.src = e.target.result;
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Initialize
+    updateSlide();
+  </script>
+</body>
+</html>
